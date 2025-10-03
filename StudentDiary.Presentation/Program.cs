@@ -130,7 +130,6 @@ using (var scope = app.Services.CreateScope())
 if (app.Environment.IsDevelopment())
 {
     app.UseDeveloperExceptionPage();
-    app.UseMigrationsEndPoint();
 }
 else
 {
@@ -146,10 +145,10 @@ app.UseHttpsRedirection();
 app.Use(async (context, next) =>
 {
     // Security headers
-    context.Response.Headers.Add("X-Content-Type-Options", "nosniff");
-    context.Response.Headers.Add("X-Frame-Options", "DENY");
-    context.Response.Headers.Add("X-XSS-Protection", "1; mode=block");
-    context.Response.Headers.Add("Referrer-Policy", "strict-origin-when-cross-origin");
+    context.Response.Headers["X-Content-Type-Options"] = "nosniff";
+    context.Response.Headers["X-Frame-Options"] = "DENY";
+    context.Response.Headers["X-XSS-Protection"] = "1; mode=block";
+    context.Response.Headers["Referrer-Policy"] = "strict-origin-when-cross-origin";
     
     // Content Security Policy
     var csp = "default-src 'self'; " +
@@ -158,7 +157,7 @@ app.Use(async (context, next) =>
               "font-src 'self' https://cdnjs.cloudflare.com; " +
               "img-src 'self' data: https:; " +
               "connect-src 'self'";
-    context.Response.Headers.Add("Content-Security-Policy", csp);
+    context.Response.Headers["Content-Security-Policy"] = csp;
     
     await next();
 });

@@ -21,6 +21,27 @@ namespace StudentDiary.Services.Services
         {
             try
             {
+                // Validate input
+                if (registerDto == null)
+                {
+                    return (false, "Registration data is required");
+                }
+
+                if (string.IsNullOrWhiteSpace(registerDto.Username))
+                {
+                    return (false, "Username is required");
+                }
+
+                if (string.IsNullOrWhiteSpace(registerDto.Email))
+                {
+                    return (false, "Email is required");
+                }
+
+                if (string.IsNullOrWhiteSpace(registerDto.Password))
+                {
+                    return (false, "Password is required");
+                }
+
                 // Check if username already exists
                 if (await _context.Users.AnyAsync(u => u.Username == registerDto.Username))
                 {
@@ -36,13 +57,17 @@ namespace StudentDiary.Services.Services
                 // Create new user
                 var user = new User
                 {
-                    Username = registerDto.Username,
-                    Email = registerDto.Email,
+                    Username = registerDto.Username?.Trim(),
+                    Email = registerDto.Email?.Trim(),
                     PasswordHash = HashPassword(registerDto.Password),
-                    FirstName = registerDto.FirstName,
-                    LastName = registerDto.LastName,
+                    // Ensure non-null values for columns that are non-nullable in the current database schema
+                    FirstName = !string.IsNullOrWhiteSpace(registerDto.FirstName) ? registerDto.FirstName.Trim() : string.Empty,
+                    LastName = !string.IsNullOrWhiteSpace(registerDto.LastName) ? registerDto.LastName.Trim() : string.Empty,
+                    ProfilePicturePath = string.Empty,
                     DateCreated = DateTime.UtcNow,
-                    FailedLoginAttempts = 0
+                    LastLoginDate = DateTime.UtcNow, // initialize to now to satisfy non-nullable column; updated on login
+                    FailedLoginAttempts = 0,
+                    PasswordResetToken = string.Empty
                 };
 
                 _context.Users.Add(user);
@@ -50,8 +75,16 @@ namespace StudentDiary.Services.Services
 
                 return (true, "User registered successfully");
             }
+            catch (DbUpdateException dbEx)
+            {
+                // Handle database-specific errors
+                var innerException = dbEx.InnerException?.Message ?? "Unknown database error";
+                return (false, $"Registration failed: Database error occurred. {innerException}");
+            }
             catch (Exception ex)
             {
+                // Log the full exception details
+                var fullError = ex.ToString();
                 return (false, $"Registration failed: {ex.Message}");
             }
         }

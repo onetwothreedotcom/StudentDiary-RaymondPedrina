@@ -31,7 +31,7 @@ namespace StudentDiary.Infrastructure.Models
 
         public DateTime DateCreated { get; set; }
 
-        public DateTime LastLoginDate { get; set; }
+        public DateTime? LastLoginDate { get; set; }
 
         public int FailedLoginAttempts { get; set; }
 

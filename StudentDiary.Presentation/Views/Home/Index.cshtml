@@ -1,8 +1,70 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+@{
+    ViewData["Title"] = "Home";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="row">
+    <div class="col-md-8 mx-auto text-center">
+        <div class="jumbotron bg-primary text-white p-5 rounded mb-5">
+            <h1 class="display-4">
+                <i class="fas fa-book-open"></i> Welcome to Student Diary
+            </h1>
+            <p class="lead">Your personal space to capture thoughts, ideas, and memories. Keep track of your academic journey and personal growth.</p>
+            @if (!Context.Session.GetInt32("UserId").HasValue)
+            {
+                <hr class="my-4">
+                <p>Join thousands of students who trust us with their thoughts and memories.</p>
+                <div class="d-flex gap-3 justify-content-center">
+                    <a class="btn btn-light btn-lg" asp-controller="Auth" asp-action="Register" role="button">
+                        <i class="fas fa-user-plus"></i> Get Started
+                    </a>
+                    <a class="btn btn-outline-light btn-lg" asp-controller="Auth" asp-action="Login" role="button">
+                        <i class="fas fa-sign-in-alt"></i> Sign In
+                    </a>
+                </div>
+            }
+            else
+            {
+                <hr class="my-4">
+                <p>Ready to continue your journey?</p>
+                <div class="d-flex gap-3 justify-content-center">
+                    <a class="btn btn-light btn-lg" asp-controller="Diary" asp-action="Index" role="button">
+                        <i class="fas fa-book"></i> View My Diary
+                    </a>
+                    <a class="btn btn-outline-light btn-lg" asp-controller="Diary" asp-action="Create" role="button">
+                        <i class="fas fa-plus"></i> New Entry
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <i class="fas fa-lock fa-3x text-primary mb-3"></i>
+                <h5 class="card-title">Private & Secure</h5>
+                <p class="card-text">Your entries are private and secure. Only you can access your personal thoughts and memories.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <i class="fas fa-edit fa-3x text-success mb-3"></i>
+                <h5 class="card-title">Rich Text Editor</h5>
+                <p class="card-text">Write with style using our rich text editor. Format your entries with ease and express yourself fully.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <i class="fas fa-search fa-3x text-info mb-3"></i>
+                <h5 class="card-title">Easy Organization</h5>
+                <p class="card-text">Find your entries quickly with powerful search and organization tools. Never lose track of important moments.</p>
+            </div>
+        </div>
+    </div>
 </div>

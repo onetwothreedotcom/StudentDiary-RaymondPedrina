@@ -1,0 +1,84 @@
+@model UserProfileDto
+@{
+    ViewData["Title"] = "My Profile";
+}
+
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <div class="card shadow">
+            <div class="card-header bg-secondary text-white d-flex justify-content-between align-items-center">
+                <h3><i class="fas fa-user-circle"></i> My Profile</h3>
+                <a asp-action="EditProfile" class="btn btn-light btn-sm">
+                    <i class="fas fa-edit"></i> Edit Profile
+                </a>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3 text-center">
+                        <div class="profile-picture mb-3">
+                            @if (!string.IsNullOrEmpty(Model.ProfilePicturePath))
+                            {
+                                <img src="@Model.ProfilePicturePath" alt="Profile Picture" class="rounded-circle img-fluid" style="width: 120px; height: 120px; object-fit: cover;" />
+                            }
+                            else
+                            {
+                                <i class="fas fa-user-circle fa-8x text-muted"></i>
+                            }
+                        </div>
+                    </div>
+                    <div class="col-md-9">
+                        <div class="row mb-3">
+                            <div class="col-sm-3">
+                                <strong><i class="fas fa-user"></i> Username:</strong>
+                            </div>
+                            <div class="col-sm-9">
+                                @Model.Username
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-sm-3">
+                                <strong><i class="fas fa-envelope"></i> Email:</strong>
+                            </div>
+                            <div class="col-sm-9">
+                                @Model.Email
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-sm-3">
+                                <strong><i class="fas fa-id-badge"></i> Full Name:</strong>
+                            </div>
+                            <div class="col-sm-9">
+                                @if (!string.IsNullOrEmpty(Model.FirstName) || !string.IsNullOrEmpty(Model.LastName))
+                                {
+                                    <span>@Model.FirstName @Model.LastName</span>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">Not provided</span>
+                                }
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-sm-3">
+                                <strong><i class="fas fa-calendar-alt"></i> Joined:</strong>
+                            </div>
+                            <div class="col-sm-9">
+                                @Model.DateCreated.ToString("MMMM dd, yyyy")
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer">
+                <div class="d-flex gap-2">
+                    <a asp-action="EditProfile" class="btn btn-primary">
+                        <i class="fas fa-edit"></i> Edit Profile
+                    </a>
+                    <a asp-controller="Diary" asp-action="Index" class="btn btn-outline-secondary">
+                        <i class="fas fa-book"></i> My Diary
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,48 @@
+@model DiaryEntryDto
+@{
+    ViewData["Title"] = "Delete Entry";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow border-danger">
+            <div class="card-header bg-danger text-white text-center">
+                <h3><i class="fas fa-exclamation-triangle"></i> Delete Diary Entry</h3>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-warning" role="alert">
+                    <i class="fas fa-warning"></i>
+                    <strong>Warning:</strong> This action cannot be undone. Are you sure you want to delete this entry?
+                </div>
+                
+                <div class="card mb-3">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">@Model.Title</h5>
+                        <small class="text-muted">
+                            <i class="fas fa-calendar-alt"></i> Created: @Model.CreatedDate.ToString("MMMM dd, yyyy")
+                        </small>
+                    </div>
+                    <div class="card-body">
+                        <div class="entry-preview" style="max-height: 200px; overflow-y: auto;">
+                            @{
+                                var previewContent = Model.Content.Length > 300 ? Model.Content.Substring(0, 300) + "..." : Model.Content;
+                            }
+                            @Html.Raw(previewContent.Replace("\n", "<br/>"))
+                        </div>
+                    </div>
+                </div>
+
+                <form asp-action="Delete" method="post" class="d-inline">
+                    <div class="d-flex gap-2 justify-content-center">
+                        <button type="submit" class="btn btn-danger btn-lg">
+                            <i class="fas fa-trash"></i> Yes, Delete Entry
+                        </button>
+                        <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-outline-secondary btn-lg">
+                            <i class="fas fa-times"></i> Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

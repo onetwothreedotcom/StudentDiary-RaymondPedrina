@@ -24,7 +24,6 @@ namespace StudentDiary.Infrastructure.Data
                 entity.HasIndex(e => e.Email).IsUnique();
                 entity.Property(e => e.DateCreated).HasDefaultValueSql("datetime('now')");
                 entity.Property(e => e.LastLoginDate).IsRequired(false); // Make LastLoginDate optional
-                entity.Property(e => e.FailedLoginAttempts).HasDefaultValue(0);
             });
 
             // DiaryEntry configuration

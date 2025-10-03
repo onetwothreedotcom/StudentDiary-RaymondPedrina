@@ -1,0 +1,118 @@
+@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+    var id = ViewContext.RouteData.Values["id"]?.ToString();
+}
+
+@if (controller != "Home" || action != "Index")
+{
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+                <a asp-controller="Home" asp-action="Index" class="text-decoration-none">
+                    <i class="fas fa-home"></i> Home
+                </a>
+            </li>
+            
+            @if (controller == "Auth")
+            {
+                <li class="breadcrumb-item active" aria-current="page">
+                    @switch (action)
+                    {
+                        case "Register":
+                            <i class="fas fa-user-plus"></i> <text>Register</text>
+                            break;
+                        case "Login":
+                            <i class="fas fa-sign-in-alt"></i> <text>Login</text>
+                            break;
+                        case "Profile":
+                            <i class="fas fa-user"></i> <text>My Profile</text>
+                            break;
+                        case "EditProfile":
+                            <li class="breadcrumb-item">
+                                <a asp-controller="Auth" asp-action="Profile" class="text-decoration-none">
+                                    <i class="fas fa-user"></i> My Profile
+                                </a>
+                            </li>
+                            <li class="breadcrumb-item active" aria-current="page">
+                                <i class="fas fa-edit"></i> Edit Profile
+                            </li>
+                            break;
+                        case "ForgotPassword":
+                            <i class="fas fa-question-circle"></i> <text>Forgot Password</text>
+                            break;
+                        case "ResetPassword":
+                            <i class="fas fa-key"></i> <text>Reset Password</text>
+                            break;
+                        default:
+                            <i class="fas fa-user"></i> <text>Account</text>
+                            break;
+                    }
+                </li>
+            }
+            else if (controller == "Diary")
+            {
+                @if (action != "Index")
+                {
+                    <li class="breadcrumb-item">
+                        <a asp-controller="Diary" asp-action="Index" class="text-decoration-none">
+                            <i class="fas fa-book"></i> My Diary
+                        </a>
+                    </li>
+                }
+                
+                <li class="breadcrumb-item @(action == "Index" ? "active" : "")" @(action == "Index" ? "aria-current=page" : "")>
+                    @switch (action)
+                    {
+                        case "Index":
+                            <i class="fas fa-book"></i> <text>My Diary</text>
+                            break;
+                        case "Create":
+                            <i class="fas fa-plus"></i> <text>New Entry</text>
+                            break;
+                        case "Details":
+                            <i class="fas fa-eye"></i> <text>View Entry</text>
+                            break;
+                        case "Edit":
+                            @if (!string.IsNullOrEmpty(id))
+                            {
+                                <a asp-controller="Diary" asp-action="Details" asp-route-id="@id" class="text-decoration-none">
+                                    <i class="fas fa-eye"></i> View Entry
+                                </a>
+                            }
+                            </li>
+                            <li class="breadcrumb-item active" aria-current="page">
+                                <i class="fas fa-edit"></i> Edit Entry
+                            break;
+                        case "Delete":
+                            @if (!string.IsNullOrEmpty(id))
+                            {
+                                <a asp-controller="Diary" asp-action="Details" asp-route-id="@id" class="text-decoration-none">
+                                    <i class="fas fa-eye"></i> View Entry
+                                </a>
+                            }
+                            </li>
+                            <li class="breadcrumb-item active" aria-current="page">
+                                <i class="fas fa-trash"></i> Delete Entry
+                            break;
+                        default:
+                            <i class="fas fa-book"></i> <text>Diary</text>
+                            break;
+                    }
+                </li>
+            }
+            else if (controller == "Home" && action == "Privacy")
+            {
+                <li class="breadcrumb-item active" aria-current="page">
+                    <i class="fas fa-shield-alt"></i> Privacy Policy
+                </li>
+            }
+            else if (controller == "Home" && action == "Error")
+            {
+                <li class="breadcrumb-item active" aria-current="page">
+                    <i class="fas fa-exclamation-triangle"></i> Error
+                </li>
+            }
+        </ol>
+    </nav>
+}

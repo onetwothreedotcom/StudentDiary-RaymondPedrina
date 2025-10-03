@@ -29,3 +29,47 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+
+/* Student Diary specific enhancements */
+.footer {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  white-space: nowrap;
+  line-height: 60px;
+}
+
+/* Ensure main content takes full height */
+main {
+  min-height: calc(100vh - 200px);
+}
+
+/* Mobile responsiveness improvements */
+@media (max-width: 576px) {
+  .container {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+  
+  .btn-lg {
+    font-size: 1rem;
+    padding: 10px 20px;
+  }
+  
+  .display-4 {
+    font-size: 2rem;
+  }
+  
+  .card {
+    margin-bottom: 1rem;
+  }
+}
+
+/* Smooth transitions for all interactive elements */
+* {
+  transition: none;
+}
+
+a, .btn, .nav-link, .dropdown-item, .form-control, .card {
+  transition: all 0.2s ease-in-out;
+}
